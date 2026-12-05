@@ -17,6 +17,19 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(root, "dist");
 const config = JSON.parse(fs.readFileSync(path.join(root, "config.json"), "utf8"));
 
+/** Set by `npm run build:travel-demo` only (official demo deploy). */
+function siteOrigin() {
+  const raw = process.env.PINKEEPR_SITE_ORIGIN?.trim();
+  return raw ? raw.replace(/\/$/, "") : "";
+}
+
+/** Absolute URL when PINKEEPR_SITE_ORIGIN is set; otherwise site-relative path. */
+function publicPageUrl(path) {
+  const p = path.startsWith("/") ? path : `/${path}`;
+  const origin = siteOrigin();
+  return origin ? `${origin}${p}` : p;
+}
+
 function ciBranchName() {
   const raw =
     process.env.WORKERS_CI_BRANCH ||
@@ -131,12 +144,12 @@ async function buildCityHtml(slug, outRelDir, locale) {
 
   const js = fs.readFileSync(tmpJs, "utf8").replace(/<\/script/gi, "<\\/script");
   const css = fs.readFileSync(path.join(root, "src/styles.css"), "utf8");
-  const canonical = pagePath(locale, slug, config.defaultCity);
+  const canonical = publicPageUrl(pagePath(locale, slug, config.defaultCity));
   const cityNameRaw = locale === "en" ? cityData.name_en || cityData.name_ru : cityData.name_ru;
   const cityName = escapeHtml(cityNameRaw);
   const titleSuffix = locale === "en" ? "places" : "места";
   const altTags = hreflangLinks(slug)
-    .map((a) => `<link rel="alternate" hreflang="${escapeHtml(a.lang)}" href="${escapeHtml(a.href)}">`)
+    .map((a) => `<link rel="alternate" hreflang="${escapeHtml(a.lang)}" href="${escapeHtml(publicPageUrl(a.href))}">`)
     .join("\n");
 
   const html = `<!DOCTYPE html>

@@ -27,8 +27,7 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npm run demo:london
-      - run: npm run build
+      - run: npm run build:travel-demo
       - run: npm run validate
 
   test-d1:

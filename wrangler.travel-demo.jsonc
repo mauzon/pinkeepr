@@ -1,0 +1,35 @@
+{
+  // Official PinKeepr London demo (Worker: travel-demo). Not used by fork default deploy.
+  // Workers Builds: build with `npm run build:travel-demo`, deploy with this file.
+  // Default template deploy stays wrangler.jsonc (assets only, no custom domains).
+  "name": "travel-demo",
+  "main": "worker/demo-host.ts",
+  "compatibility_date": "2026-11-13",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "vars": {
+    "SITE_CANONICAL_HOST": "demo.pinkeepr.com",
+    "REDIRECT_HOSTS": "demotrip.25h.me,demo.mzn.lt"
+  },
+  "routes": [
+    {
+      "pattern": "demo.pinkeepr.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "demotrip.25h.me",
+      "custom_domain": true
+    },
+    {
+      "pattern": "demo.mzn.lt",
+      "custom_domain": true
+    }
+  ]
+}

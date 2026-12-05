@@ -4,7 +4,7 @@
 
 Your AI agent builds a trip page from your saved places and keeps it up to date as things change. A new base, a café you just found, a concert venue: say so, and the list re-sorts by travel time. Free to use, and the page is yours.
 
-👉 **[Live demo: demotrip.25h.me](https://demotrip.25h.me/)**, a public instance of this template with made-up London data · About the project: [pinkeepr.25h.me](https://pinkeepr.25h.me/)
+👉 **[Live demo: demotrip.25h.me](https://demotrip.25h.me/)**, a public instance of this template with made-up London data · About the project: [pinkeepr.com](https://pinkeepr.com/)
 
 ![London demo on a laptop and on two phones in light and dark theme: category filters, sort by distance from the hotel, and place cards with walking, taxi and transit times](docs/screenshots/london-demo.webp)
 

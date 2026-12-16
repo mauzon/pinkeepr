@@ -11,6 +11,8 @@ On narrow screens the header is **two rows**, not three:
 
 On desktop, row 1 holds city, I'm here, icon controls, and the shortcuts menu sits on the same bar with a fixed max width.
 
+Choosing a shortcut calls **`openExternalUrl`** (`src/open-external-url.ts`): try `window.open` in a new tab, and if the browser returns `null` (common on **iOS** when opening from a `<select>` `onChange`), fall back to **`window.location.assign`** in the same tab. The `<select>` resets synchronously with **`selectedIndex = 0`** plus React state so the placeholder shows again before the next pick.
+
 The bar height is measured automatically (`ResizeObserver`) so page content clears the fixed header.
 
 ## Edit the shortcut list

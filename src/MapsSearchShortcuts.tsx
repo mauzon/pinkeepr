@@ -3,6 +3,7 @@ import { useGrokTheme } from "./ui";
 import type { Locale, Messages } from "./i18n";
 import siteConfig from "./site-config.json";
 import { buildFilteredMapsSearchUrl } from "./maps-search-url";
+import { openExternalUrl } from "./open-external-url";
 
 type ShortcutRow = {
   id: string;
@@ -28,7 +29,8 @@ export function MapsSearchShortcuts({ t, locale }: { t: Messages; locale: Locale
   const labelFor = (s: ShortcutRow) =>
     locale === "en" ? s.label_en || s.label_ru : s.label_ru || s.label_en;
 
-  const onChange = (id: string) => {
+  const onChange = (el: HTMLSelectElement) => {
+    const id = el.value;
     if (!id) {
       setValue("");
       return;
@@ -36,8 +38,9 @@ export function MapsSearchShortcuts({ t, locale }: { t: Messages; locale: Locale
     const row = shortcuts.find((s) => s.id === id);
     if (row) {
       const href = buildFilteredMapsSearchUrl(row.query, filtersData);
-      window.open(href, "_blank", "noopener,noreferrer");
+      openExternalUrl(href);
     }
+    el.selectedIndex = 0;
     setValue("");
   };
 
@@ -52,7 +55,7 @@ export function MapsSearchShortcuts({ t, locale }: { t: Messages; locale: Locale
         <select
           className="maps-shortcuts-select"
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => onChange(e.currentTarget)}
           aria-label={t.nav.mapsSearchShortcutsMenu}
           data-testid="maps-search-shortcuts-select"
           style={{

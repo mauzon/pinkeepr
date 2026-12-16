@@ -9,6 +9,7 @@ All notable changes to the **pinkeepr** template are documented here.
 - **`data/maps-search-shortcuts.json`:** bilingual shortcut menu; builds filtered Maps search URLs via `buildFilteredMapsSearchUrl`.
 - **Top nav:** two-row phone layout — city + I'm here on row 1, shortcuts dropdown on row 2.
 - **Docs:** [docs/maps-search-shortcuts.md](docs/maps-search-shortcuts.md).
+- **Queries:** each shortcut query appends `open now top rated` (alongside the `data=` blob) so the iOS Maps app can enable filter chips from text; see doc section “Platform behavior”.
 
 ### Optional Cloudflare D1 + API (opt-in)
 

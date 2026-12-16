@@ -25,7 +25,7 @@ File: **`data/maps-search-shortcuts.json`**
   "shortcuts": [
     {
       "id": "coffee",
-      "query": "coffee shop near me",
+      "query": "coffee shop near me open now top rated",
       "label_en": "Coffee",
       "label_ru": "Кофе"
     }
@@ -37,7 +37,7 @@ File: **`data/maps-search-shortcuts.json`**
 | --- | --- |
 | `searchFilters.data` | Shared Google Maps filter blob (see below). Must start with `!`. |
 | `shortcuts[].id` | Stable id (unique). Used in tests and `data-testid`. |
-| `shortcuts[].query` | Maps search text; use **near me** so Maps uses the device location. |
+| `shortcuts[].query` | Maps search text; use **near me** for device location. The template also appends **`open now top rated`** so some clients turn on filter chips from the query (see below). Keep **`searchFilters.data`** for desktop web. |
 | `shortcuts[].label_en` | Menu label in English (no Cyrillic). |
 | `shortcuts[].label_ru` | Menu label in Russian. |
 
@@ -62,9 +62,27 @@ The template default enables (on **desktop Google Maps**):
 
 Queries containing **near me** rely on the browser or Maps app using the user’s location.
 
-### iPhone / Google Maps app
+## Platform behavior (query words + `data=` blob)
 
-When the link opens in the **Google Maps iOS app**, those filter tokens are **ignored**. The app still runs the text search near the user, but not with the same Open now / 4.5+ constraints. That limitation is on Google’s side; this repo does not try to work around it.
+Behavior was checked manually in late 2025; Google can change Maps at any time. The repo keeps **both** the shared `data=` blob and **`open now top rated`** in each `query`.
+
+### Google Maps iOS app (universal link)
+
+Opening `/maps/search/…/data=…` in the **Google Maps app** follows the universal link path. The app **ignores** the `/data=` filter blob. It **does** turn on the corresponding filter chips when those words appear in the **query text** (for example `open now top rated`).
+
+### Desktop web (google.com/maps)
+
+- The **`data=` blob** still applies **Open now** and **4.5+** (`!2e1`, `!4e9`) for many searches.
+- The phrase **`open now top rated`** in the query often selects **Open now** and **4.0+** (not 4.5+) on the filter chips. That worked reliably for bar- and coffee-style queries, but **not** consistently for **live music** or **craft beer**; for those, the blob remains important on desktop.
+- **`open now`** and **`top rated`** each work on their own when added to the query.
+
+### Mobile web
+
+Maps in a **mobile browser** showed **no** filter chips for these shortcuts in testing; rely on the text search results only.
+
+### Distance / sort
+
+There is **no** supported way to sort results by distance via URL or query words. Phrases like **`sort by distance`** or **`distance`** tended to turn the flow into **directions to a single place**, not a ranked nearby list.
 
 ## I'm here (multi-city)
 

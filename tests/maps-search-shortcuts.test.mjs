@@ -10,8 +10,14 @@ const cfg = JSON.parse(
 );
 const data = cfg.searchFilters.data;
 
-const sample = buildFilteredMapsSearchUrl("coffee shop near me", data);
-assert.match(sample, /^https:\/\/www\.google\.com\/maps\/search\/coffee\+shop\+near\+me\/data=!/);
+const coffee = cfg.shortcuts.find((s) => s.id === "coffee");
+assert.ok(coffee?.query.includes("open now top rated"), "coffee query should include filter words");
+
+const sample = buildFilteredMapsSearchUrl(coffee.query, data);
+assert.match(
+  sample,
+  /^https:\/\/www\.google\.com\/maps\/search\/coffee\+shop\+near\+me\+open\+now\+top\+rated\/data=!/,
+);
 assert.ok(sample.includes("2e1"), "expected Open now token !2e1 in filter blob");
 assert.ok(sample.includes("4e9"), "expected 4.5+ rating token !4e9 in filter blob");
 assert.equal(
@@ -21,7 +27,9 @@ assert.equal(
 
 for (const s of cfg.shortcuts) {
   const url = buildFilteredMapsSearchUrl(s.query, data);
+  assert.match(s.query, /open now top rated$/, `${s.id} query should end with open now top rated`);
   assert.ok(url.includes(encodeURIComponent(s.query.split(" ")[0])), s.id);
+  assert.ok(url.includes("open+now"), `${s.id} URL should encode open now`);
 }
 
 console.log("✓ maps-search-shortcuts tests");

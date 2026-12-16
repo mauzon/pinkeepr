@@ -16,7 +16,7 @@ Choosing an item opens Google Maps in a new tab with that search and shared filt
   "shortcuts": [
     {
       "id": "coffee",
-      "query": "coffee shop near me open now top rated",
+      "query": "top rated coffee shops open now near me",
       "label_en": "Coffee",
       "label_ru": "Кофе"
     }
@@ -40,7 +40,7 @@ The build embeds this file in `site-config.json`. Run `npm run validate` after e
 - **Edit:** Change `query` or labels for an existing `id`.
 - **Remove:** Delete that object from `shortcuts`.
 
-Use **near me** in the query when results should use the visitor’s location. Words such as **open now** and **top rated** in the query often turn on matching filters in Google Maps; combine them in the query string as needed.
+**Query tip:** use an unambiguous plural place type, with **top rated** first and **open now** after it (for example `top rated coffee shops open now near me`).
 
 To change filters for every shortcut, update `searchFilters.data` (usually copied from a Maps URL after setting filters in the browser).
 

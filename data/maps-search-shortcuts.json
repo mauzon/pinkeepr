@@ -5,19 +5,19 @@
   "shortcuts": [
     {
       "id": "live-music",
-      "query": "live music near me open now top rated",
+      "query": "top rated live music venues open now near me",
       "label_en": "Live music",
       "label_ru": "Живая музыка"
     },
     {
       "id": "craft-beer",
-      "query": "craft beer near me open now top rated",
+      "query": "top rated craft beer bars open now near me",
       "label_en": "Craft beer",
       "label_ru": "Крафтовое пиво"
     },
     {
       "id": "coffee",
-      "query": "coffee shop near me open now top rated",
+      "query": "top rated coffee shops open now near me",
       "label_en": "Coffee",
       "label_ru": "Кофе"
     }

@@ -179,6 +179,20 @@ You don't even need a link. A name or an address is enough, and the agent will f
 
 Write in normal sentences.
 
+### Google Maps menu in the header
+
+Your trip page can show a **Google Maps** menu of preset **near me** searches (coffee, live music, and similar). On a phone, choosing one opens the **Google Maps app** with that search.
+
+You change the list by **asking your agent**, for example:
+
+- *"Add a sushi shortcut to the Maps menu."*
+- *"Remove coffee from the header Maps searches."*
+- *"Rename Craft beer to Beer bars."*
+- *"Turn off the Maps menu in the header."*
+- *"Make the Maps shortcuts only show open places"* or *"top rated places."*
+
+The agent updates your site for you. If you still see the old menu after a change, tap **Reload** in the header. Technical details for agents: [docs/maps-search-shortcuts.md](docs/maps-search-shortcuts.md).
+
 | You say | What happens |
 |---|---|
 | Load the London demo so I can see how it looks. | A sample London trip appears. |
@@ -193,6 +207,9 @@ Write in normal sentences.
 | Remove the demo data. | The sample data is cleared. |
 | Add my partner's email so they can open the site. | That person can now log in. |
 | Run a security audit of my travel site. | The agent checks the site for privacy and security issues and tells you what to fix. |
+| Add a sushi shortcut to the Maps menu. | A new near-me search appears in the header menu; your site is updated. |
+| Remove coffee from the header Maps searches. | That shortcut is removed from the menu. |
+| Turn off the Maps menu in the header. | The near-me menu is hidden. |
 
 **Place types:** sights, museums, parks, food, cafes, bars, markets, shopping, spa, nightlife, events, hotels, coworking, activities.
 

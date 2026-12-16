@@ -55,7 +55,7 @@ npm run demo -- clear
 5. Commit message example: `Load data pack london (demo)`.
 6. Push triggers Cloudflare / Vercel / Railway redeploy when the repo is connected.
 
-For the full lifecycle (fork, deploy, access, resume later), agents should follow **[AGENTS.md](../AGENTS.md)** and maintain `.travel/instance.json`. Header **Google Maps near-me shortcuts** are configured in `data/maps-search-shortcuts.json` (Phase 5e in AGENTS.md).
+For the full lifecycle (fork, deploy, access, resume later), agents should follow **[AGENTS.md](../AGENTS.md)** and maintain `.travel/instance.json`. The header **Google Maps near-me menu** is something users change by asking their agent ([README](../README.md)); agents implement it per **AGENTS.md** Phase 5e ([docs/maps-search-shortcuts.md](../docs/maps-search-shortcuts.md) for file format).
 
 ## Remove a pack
 

@@ -1,0 +1,25 @@
+{
+  "searchFilters": {
+    "data": "!3m1!4b1!4m5!2m4!5m2!2e1!4e9!6e5"
+  },
+  "shortcuts": [
+    {
+      "id": "live-music",
+      "query": "top rated live music venues open now near me",
+      "label_en": "Live music",
+      "label_ru": "Живая музыка"
+    },
+    {
+      "id": "craft-beer",
+      "query": "top rated craft beer bars open now near me",
+      "label_en": "Craft beer",
+      "label_ru": "Крафтовое пиво"
+    },
+    {
+      "id": "coffee",
+      "query": "top rated coffee shops open now near me",
+      "label_en": "Coffee",
+      "label_ru": "Кофе"
+    }
+  ]
+}

@@ -128,6 +128,52 @@ async function assertFiltersLayout(page, width, theme, outErrors, { saveDocs = f
   console.log(`screenshot ${shotPath}`);
 }
 
+async function assertTopNavMapsLayout(page, width, theme, outErrors) {
+  const tag = `${width}px-${theme}`;
+  const shortcuts = page.locator('[data-testid="maps-search-shortcuts-select"]');
+  if ((await shortcuts.count()) === 0) {
+    outErrors.push({
+      name: `top-nav-shortcuts-missing-${tag}`,
+      consoleMsgs: ["maps search shortcuts select missing in top nav"],
+    });
+    return;
+  }
+  const primary = page.locator('[data-testid="top-nav-row-primary"]');
+  const pBox = await primary.boundingBox();
+  const sBox = await shortcuts.boundingBox();
+  if (!pBox || !sBox) return;
+
+  if (sBox.y < pBox.y + pBox.height - 4) {
+    outErrors.push({
+      name: `top-nav-shortcuts-second-row-${tag}`,
+      consoleMsgs: [
+        `expected shortcuts on row below primary: primaryBottom=${pBox.y + pBox.height} shortcutsTop=${sBox.y}`,
+      ],
+    });
+  }
+
+  const citySel = page.locator('[data-testid="top-nav-city-select"]');
+  if ((await citySel.count()) > 0) {
+    const cBox = await citySel.boundingBox();
+    const reload = page.locator('[data-testid="reload-btn"]');
+    const rBox = await reload.boundingBox();
+    if (cBox && rBox && Math.abs(cBox.y - rBox.y) > 6) {
+      outErrors.push({
+        name: `top-nav-city-controls-align-${tag}`,
+        consoleMsgs: [`city select and controls should share row 1: cityY=${cBox.y} reloadY=${rBox.y}`],
+      });
+    }
+  }
+
+  const linkCount = await page.locator(".maps-shortcut-link").count();
+  if (linkCount > 0) {
+    outErrors.push({
+      name: `top-nav-shortcuts-not-dropdown-${tag}`,
+      consoleMsgs: [`expected dropdown only, found ${linkCount} chip link(s)`],
+    });
+  }
+}
+
 async function checkEmpty() {
   console.log("--- empty site ---");
   run("npm run demo:clear");
@@ -289,6 +335,7 @@ async function checkWebKitIphone(server, base, outErrors) {
     }, scheme);
     await page.goto(`${base}/`, { waitUntil: "networkidle" });
     await page.locator('[data-testid="top-nav-bar"]').waitFor({ state: "visible", timeout: 10000 });
+    await assertTopNavMapsLayout(page, webkitWidth, scheme, outErrors);
 
     const assertNoHorizontalOverflow = async (label) => {
       const sizes = await page.evaluate(() => ({

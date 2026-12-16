@@ -22,8 +22,12 @@ npx wrangler deploy -c wrangler.travel-demo.jsonc
 
 | Step | Command |
 |------|---------|
-| Build | `npm ci && npm run build:travel-demo` |
-| Deploy | `npx wrangler deploy -c wrangler.travel-demo.jsonc` |
+| Build | `npm ci && npm run build:travel-demo` (forces `STORAGE=json` so CI preview branches do not embed D1) |
+| Deploy (production branch) | `npm run deploy:travel-demo` or `npx wrangler deploy -c wrangler.travel-demo.jsonc` after build |
+
+### Pull request preview (optional)
+
+For live PR previews on the `travel-demo` Worker, set the Cloudflare **Preview command** to `npm run preview:travel-demo`. Production deploy uses `npm run deploy:travel-demo`. Template validation on PRs is covered by GitHub Actions (`demo-london-json-build`).
 
 ## Domains and redirects
 

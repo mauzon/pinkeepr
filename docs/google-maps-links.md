@@ -41,3 +41,5 @@ All **Open in Google Maps** links (UI, share sheet, exports) must come from **`l
 ## UI
 
 `src/maps-link.ts` wraps the same helper for React (`resolvePlaceMapsUrl`, `resolveHotelMapsUrl`, `resolveOriginMapsUrl`).
+
+Header **near me** shortcuts use a different URL shape (`buildFilteredMapsSearchUrl`) — see [maps-search-shortcuts.md](./maps-search-shortcuts.md).

@@ -121,6 +121,8 @@ export const en: typeof ru = {
     collapse: "Collapse navigation bar",
     expand: "Show language and city",
     reload: "Reload",
+    mapsSearchShortcuts: "Google Maps quick searches (near you)",
+    mapsSearchShortcutsMenu: "Open a nearby search in Google Maps",
   },
   offline: {
     banner: "Offline — showing saved copy",
@@ -139,6 +141,9 @@ export const en: typeof ru = {
   },
   city: {
     switcher: "City",
+    currentBase: "I'm here",
+    currentBaseMark: "Mark this city as your current base",
+    currentBaseActive: "Current base city",
   },
   reviews: {
     one: (n: number) => `${n} review`,

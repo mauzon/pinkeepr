@@ -362,12 +362,43 @@ Hotel copy: `hotel.transit_description(_en)` — TfL mode also sets nearest stat
 ### 5d — Commit and deploy
 
 ```bash
-git add data/cities config.json .travel/instance.json
+git add data/cities config.json data/maps-search-shortcuts.json .travel/instance.json
 git commit -m "Load London demo pack and update instance state"
 git push origin main
 ```
 
 Git-linked hosts redeploy on push. CLI-only deploy: rerun host deploy command from Phase 2.
+
+### 5e — Header Maps search shortcuts
+
+The top navigation includes a **Google Maps** menu of preset **near me** text searches (`label_en` / `label_ru`). Each item is a **link** (`target="_blank"`); on phones it opens the **Google Maps app** when installed. The human does not edit files; they ask you.
+
+**Examples the human may say**
+
+- “Add a **sushi** shortcut to the Maps menu.”
+- “Remove **coffee** from the header Maps searches.”
+- “Rename the **Craft beer** shortcut to **Beer bars**.”
+- “Turn off the Maps menu in the header.”
+- “Make the Maps shortcuts only show **open** places” / “**top rated** only” (adjust query text and/or `searchFilters.data`).
+
+**You do (every change)**
+
+1. Edit **`data/maps-search-shortcuts.json`** — follow the query rule; write **`label_en`** and **`label_ru`**; add, update, or remove `shortcuts[]`, or delete the file to disable the menu.
+2. `npm run validate` → `npm run test:maps-shortcuts` → `npm run build`.
+3. Commit and push to their repo; wait until their instance **deploy finishes** (Phase 2 / `.travel/instance.json` → `hosting`; Git-linked Workers Builds, Vercel, Netlify, Railway, etc.).
+4. Confirm the live site (or CI) reflects the change when possible.
+5. Tell the human briefly what changed. If their browser may still show an old bundle, ask them to tap **Reload** in the header (PWA reload is fine).
+
+**Setup (new site):** Create the same file with sensible defaults (e.g. live music, craft beer, coffee) and bilingual labels; include it in the first data commit.
+
+**Query rule:** unambiguous plural place type, **`top rated` first**, **`open now`**, then **`near me`** — e.g. `top rated coffee shops open now near me`.
+
+| Field | Purpose |
+| --- | --- |
+| `searchFilters.data` | Shared filter blob (`!…`); template default = Open now + 4.5+. Update from a Maps URL `data=` when changing global filters. |
+| `shortcuts[]` | `id`, `query`, `label_en`, `label_ru`. |
+
+Reference: **[docs/maps-search-shortcuts.md](docs/maps-search-shortcuts.md)**.
 
 ---
 
@@ -407,6 +438,9 @@ After every data change: `npm run validate` → `npm run enrich-routes` (if orig
 | “Remove origin **concert-o2**” | `npm run remove-origin -- --city london --id concert-o2 --enrich` |
 | “Remove the whole city **lisbon**” | `npm run remove-city -- --slug lisbon --prune-cache`; fix `config.json` if script did not |
 | “Import my Maps list” | **ASK HUMAN** for URL; Phase 5b; set `googleList`; push (private repo) |
+| “Add a **sushi** shortcut” / “Change **Coffee** in the Maps menu” / “Rename **Craft beer**…” | Phase 5e: edit `data/maps-search-shortcuts.json`, validate, `test:maps-shortcuts`, build, push, verify deploy; tell human what changed; Reload only if needed |
+| “Turn off the Maps menu” / “Remove header Maps shortcuts” | Phase 5e: delete `data/maps-search-shortcuts.json`, validate, build, push, verify deploy |
+| “Only **open** / **top rated** Maps shortcuts” | Phase 5e: adjust queries and/or `searchFilters.data`, then same agent flow |
 | “Switch default city to …” | Edit `config.json` `defaultCity` + `cities[]`; instance `site.defaultCity`; build; push |
 | “Default language Russian/English” | `config.json` `defaultLang`; instance `site.defaultLang`; push |
 | “Add allowed email …” | Phase 4: Cloudflare Access / host protection; optional `accessControl.allowedEmails` in instance |
@@ -435,7 +469,8 @@ Always: read `.travel/instance.json` → perform steps → update `updatedAt` �
 |--------|------|
 | `npm run demo -- <id\|url>` | Load data pack |
 | `npm run demo -- remove <id>` / `clear` | Unload |
-| `npm run validate` | City + pack + instance schema; https URL checks |
+| `npm run validate` | City + pack + instance schema; https URL checks; `maps-search-shortcuts.json` when present |
+| `npm run test:maps-shortcuts` | Filtered Maps search URL builder + default shortcut queries |
 | `npm run build` | Static site to `dist/` (+ `dist/_headers`); respects `storage` in `config.json` |
 | `npm run build:d1` | Same with `storage: d1` embedded for Worker previews |
 | `npm run test:d1` | Local D1 seed, API auth, static-without-D1 checks |

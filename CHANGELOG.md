@@ -4,6 +4,12 @@ All notable changes to the **pinkeepr** template are documented here.
 
 ## Unreleased
 
+### Header Google Maps near-me shortcuts
+
+- Data-driven **`data/maps-search-shortcuts.json`** and filtered Maps search URLs (`buildFilteredMapsSearchUrl`).
+- Top nav menu (combo-style on desktop; second row on phones) with bilingual labels.
+- Docs: [docs/maps-search-shortcuts.md](docs/maps-search-shortcuts.md).
+
 ### Optional Cloudflare D1 + API (opt-in)
 
 - **`config.json` → `storage`:** `"json"` (default when omitted) or `"d1"`. JSON mode is unchanged: static build from `data/cities/*.json`, deploy to any static host with no Worker, Wrangler, or secrets.

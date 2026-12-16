@@ -126,6 +126,8 @@ export const ru = {
     collapse: "Свернуть панель навигации",
     expand: "Показать язык и город",
     reload: "Обновить",
+    mapsSearchShortcuts: "Быстрый поиск в Google Maps рядом с вами",
+    mapsSearchShortcutsMenu: "Открыть поиск рядом в Google Maps",
   },
   offline: {
     banner: "Офлайн — показана сохранённая копия",
@@ -140,6 +142,9 @@ export const ru = {
   },
   city: {
     switcher: "Город",
+    currentBase: "Я здесь",
+    currentBaseMark: "Отметить этот город как текущую базу",
+    currentBaseActive: "Текущий город",
   },
   reviews: {
     one: (n: number) => `${n} отзыв`,

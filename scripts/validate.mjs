@@ -5,6 +5,7 @@ import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import { collectHttpViolations } from "./lib/https-urls.mjs";
 import {
+  buildFilteredMapsSearchUrl,
   hasForbiddenMapsPattern,
   isKnowledgeGraphMid,
   isRealPlaceId,
@@ -98,6 +99,54 @@ for (const file of files) {
   } else {
     console.log(`✓ ${file} (${data.places.length} places, ${data.events.length} events)`);
   }
+}
+
+const mapsShortcutsPath = path.join(root, "data/maps-search-shortcuts.json");
+if (fs.existsSync(mapsShortcutsPath)) {
+  const mapsCfg = JSON.parse(fs.readFileSync(mapsShortcutsPath, "utf8"));
+  const filtersData = mapsCfg?.searchFilters?.data;
+  if (!filtersData || typeof filtersData !== "string" || !filtersData.trim().startsWith("!")) {
+    failed = true;
+    console.error("✗ data/maps-search-shortcuts.json — searchFilters.data must be a non-empty string starting with !");
+  }
+  const shortcuts = mapsCfg?.shortcuts;
+  if (!Array.isArray(shortcuts) || shortcuts.length === 0) {
+    failed = true;
+    console.error("✗ data/maps-search-shortcuts.json — shortcuts must be a non-empty array");
+  } else {
+    const ids = new Set();
+    for (const s of shortcuts) {
+      if (!s?.id || !s?.query?.trim()) {
+        failed = true;
+        console.error("✗ data/maps-search-shortcuts.json — each shortcut needs id and query");
+        continue;
+      }
+      if (ids.has(s.id)) {
+        failed = true;
+        console.error(`✗ data/maps-search-shortcuts.json — duplicate shortcut id ${s.id}`);
+      }
+      ids.add(s.id);
+      if (!s.label_en?.trim() || !s.label_ru?.trim()) {
+        failed = true;
+        console.error(`✗ data/maps-search-shortcuts.json — ${s.id} needs label_en and label_ru`);
+      }
+      if (hasCyrillic(s.label_en)) {
+        failed = true;
+        console.error(`✗ data/maps-search-shortcuts.json — ${s.id} label_en must not contain Cyrillic`);
+      }
+      if (filtersData) {
+        const url = buildFilteredMapsSearchUrl(s.query, filtersData);
+        if (!url.startsWith("https://www.google.com/maps/search/")) {
+          failed = true;
+          console.error(`✗ data/maps-search-shortcuts.json — bad URL for ${s.id}`);
+        } else if (hasForbiddenMapsPattern(url)) {
+          failed = true;
+          console.error(`✗ data/maps-search-shortcuts.json — forbidden maps pattern for ${s.id}`);
+        }
+      }
+    }
+  }
+  if (!failed) console.log("✓ maps-search-shortcuts.json");
 }
 
 if (failed) process.exit(1);

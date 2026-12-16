@@ -1,8 +1,12 @@
 # Header: Google Maps “near me” shortcuts
 
+Operator and agent reference. End users change this menu by asking their AI agent; they do not edit JSON.
+
+## Behavior
+
 The top navigation includes a **Google Maps** menu of preset text searches (typically **near me**). Labels follow the site language (`label_en` / `label_ru`). On phones the menu sits on a second header row below the city switcher; on desktop it shares the top bar (fixed width).
 
-Choosing an item opens Google Maps in a new tab with that search and shared filters.
+Choosing an item opens Google Maps in a new tab (or the Maps app on phones) with that search and shared filters.
 
 ## Configuration file
 
@@ -32,34 +36,31 @@ Choosing an item opens Google Maps in a new tab with that search and shared filt
 | `shortcuts[].label_en` | Menu label in English (no Cyrillic). |
 | `shortcuts[].label_ru` | Menu label in Russian. |
 
-The build embeds this file in `site-config.json`. Run `npm run validate` after edits, then `npm run build`, commit, and deploy.
+`build.mjs` embeds this file in `site-config.json`. Agent workflow: **[AGENTS.md](../AGENTS.md)** Phase 5e.
 
-## Add, change, or remove shortcuts
+## Agent edits
 
-- **Add:** Append an object to `shortcuts` with a new unique `id`, `query`, `label_en`, and `label_ru`.
-- **Edit:** Change `query` or labels for an existing `id`.
-- **Remove:** Delete that object from `shortcuts`.
+- **Add:** New `shortcuts[]` row with unique `id`, query (see below), `label_en`, `label_ru`.
+- **Change:** Update `query` and/or labels for an `id`.
+- **Remove:** Delete that row.
+- **Global filters:** Update `searchFilters.data` (often from `data=` in a Maps URL after setting filters in the browser).
 
-**Query tip:** use an unambiguous plural place type, with **top rated** first and **open now** after it (for example `top rated coffee shops open now near me`).
-
-To change filters for every shortcut, update `searchFilters.data` (usually copied from a Maps URL after setting filters in the browser).
+**Query tip:** unambiguous plural place type, **top rated** first, **open now** after it, then **near me** (e.g. `top rated coffee shops open now near me`).
 
 ## How the URL is built
 
-[`buildFilteredMapsSearchUrl`](../lib/google-maps-links.mjs) (used via `src/maps-search-url.ts`) produces:
+[`buildFilteredMapsSearchUrl`](../lib/google-maps-links.mjs) (used via `src/maps-search-url.ts`):
 
 ```text
 https://www.google.com/maps/search/<encoded-query>/data=<searchFilters.data>
 ```
 
-This shape is for text search shortcuts, not the `api=1` URLs used for individual saved places (see [google-maps-links.md](./google-maps-links.md)).
+Not the `api=1` URL used for individual saved places (see [google-maps-links.md](./google-maps-links.md)).
 
-## Turn the menu off
+## Disable the menu
 
-Delete **`data/maps-search-shortcuts.json`** (or do not ship it). The build treats missing file as no shortcuts and the header menu is hidden.
-
-If the file is present, `npm run validate` requires at least one shortcut and a valid `searchFilters.data`.
+Delete **`data/maps-search-shortcuts.json`** or omit it from the repo. Missing file → no header menu. If the file exists, `npm run validate` requires at least one shortcut and valid `searchFilters.data`.
 
 ## UI copy
 
-Menu strings live in `src/i18n/en.ts` and `src/i18n/ru.ts` under `nav.mapsSearchShortcuts` and `nav.mapsSearchShortcutsMenu`.
+Fixed strings: `src/i18n/en.ts` and `src/i18n/ru.ts` (`nav.mapsSearchShortcuts`, `nav.mapsSearchShortcutsMenu`).

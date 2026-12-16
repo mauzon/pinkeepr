@@ -25,19 +25,9 @@ npx wrangler deploy -c wrangler.travel-demo.jsonc
 | Build | `npm ci && npm run build:travel-demo` (forces `STORAGE=json` so CI preview branches do not embed D1) |
 | Deploy (production branch) | `npm run deploy:travel-demo` or `npx wrangler deploy -c wrangler.travel-demo.jsonc` after build |
 
-### Pull request / preview builds
+### Pull request preview (optional)
 
-GitHub Actions (`demo-london-json-build`) already checks `build:travel-demo` on every PR.
-
-The **Workers Builds: travel-demo** check is separate (Cloudflare GitHub App). For PRs it must **not** run production `wrangler deploy` (custom domains in `wrangler.travel-demo.jsonc` are production-only). Configure the Worker's **Preview command** in the Cloudflare dashboard to:
-
-```bash
-npm run preview:travel-demo
-```
-
-(or `npm ci && npm run preview:travel-demo`). Requires Wrangler **4.135+** and at least one Preview host ([`workers.dev` and/or a preview custom domain](https://developers.cloudflare.com/workers/previews/custom-domains/)). Without that, the PR comment shows **No Preview URL** and the check may fail with **Not deployed** even when the build succeeds.
-
-GitHub Actions passing is sufficient to validate template changes; fixing the Preview command is only needed if you want live PR preview URLs for `demo.pinkeepr.com`.
+For live PR previews on the `travel-demo` Worker, set the Cloudflare **Preview command** to `npm run preview:travel-demo`. Production deploy uses `npm run deploy:travel-demo`. Template validation on PRs is covered by GitHub Actions (`demo-london-json-build`).
 
 ## Domains and redirects
 

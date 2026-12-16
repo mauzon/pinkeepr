@@ -6,11 +6,9 @@ All notable changes to the **pinkeepr** template are documented here.
 
 ### Header Google Maps near-me shortcuts
 
-- **`data/maps-search-shortcuts.json`:** bilingual shortcut menu; builds filtered Maps search URLs via `buildFilteredMapsSearchUrl`.
-- **Top nav:** two-row phone layout — city + I'm here on row 1, shortcuts dropdown on row 2.
-- **Docs:** [docs/maps-search-shortcuts.md](docs/maps-search-shortcuts.md).
-- **Queries:** each shortcut query appends `open now top rated` (alongside the `data=` blob) so the iOS Maps app can enable filter chips from text; see doc section “Platform behavior”.
-- **iOS / PWA:** custom combo-style shortcuts menu with real `<a target="_blank">` links instead of a native `<select>` (avoids blocked `window.open` and same-tab `location.assign` in home-screen PWAs).
+- Data-driven **`data/maps-search-shortcuts.json`** and filtered Maps search URLs (`buildFilteredMapsSearchUrl`).
+- Top nav menu (combo-style on desktop; second row on phones) with bilingual labels.
+- Docs: [docs/maps-search-shortcuts.md](docs/maps-search-shortcuts.md).
 
 ### Optional Cloudflare D1 + API (opt-in)
 

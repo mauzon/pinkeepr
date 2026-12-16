@@ -13,6 +13,7 @@
   "type": "module",
   "scripts": {
     "validate": "node scripts/validate.mjs",
+    "test:maps-shortcuts": "node tests/maps-search-shortcuts.test.mjs",
     "build": "node build.mjs",
     "build:travel-demo": "npm run demo:london && PINKEEPR_SITE_ORIGIN=https://demo.pinkeepr.com npm run build",
     "build:d1": "STORAGE=d1 node build.mjs",

@@ -226,7 +226,7 @@ html[data-theme="dark"] .top-nav-bar {
 }
 .top-nav-inner {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--top-nav-gap);
   width: 100%;
@@ -236,6 +236,45 @@ html[data-theme="dark"] .top-nav-bar {
   padding: 6px 12px;
   min-height: calc(var(--top-nav-control-h) + 12px);
   box-sizing: border-box;
+}
+.top-nav-row-primary {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: var(--top-nav-gap);
+  min-width: 0;
+}
+.top-nav-maps-shortcuts {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.top-nav-maps-shortcuts-field {
+  margin: 0;
+  width: 100%;
+}
+.top-nav-maps-shortcuts .maps-shortcuts-select {
+  width: 100%;
+  font-size: 0.875rem;
+}
+.current-base-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--top-nav-control-h);
+  padding: 0 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  max-width: 6.5rem;
+}
+.current-base-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .top-nav-city {
   flex: 1 1 auto;
@@ -255,6 +294,7 @@ html[data-theme="dark"] .top-nav-bar {
   flex-shrink: 0;
   min-width: 0;
   max-width: 100%;
+  margin-left: auto;
 }
 .top-nav-lang {
   display: contents;
@@ -391,9 +431,39 @@ html[data-theme="dark"] .offline-banner {
 }
 @media (max-width: 820px), (pointer: coarse) {
   .top-nav-bar .city-switcher-desktop { display: none !important; }
-  .top-nav-bar .city-switcher-mobile { display: flex !important; width: 100%; }
+  .top-nav-bar .city-switcher-mobile {
+    display: flex !important;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
   .top-nav-bar .lang-switcher-mobile { display: block !important; }
   .top-nav-bar .lang-switcher-desktop { display: none !important; }
+  .top-nav-maps-shortcuts {
+    flex: 1 1 100%;
+    order: 2;
+  }
+  .top-nav-row-primary {
+    order: 1;
+  }
+  .current-base-btn {
+    padding: 0 8px;
+    font-size: 0.75rem;
+    max-width: 5.25rem;
+  }
+}
+@media (min-width: 821px) and (pointer: fine) {
+  .top-nav-inner {
+    flex-wrap: nowrap;
+  }
+  .top-nav-row-primary {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .top-nav-maps-shortcuts {
+    flex: 0 1 260px;
+    max-width: 280px;
+  }
 }
 .lang-switcher {
   display: inline-flex;

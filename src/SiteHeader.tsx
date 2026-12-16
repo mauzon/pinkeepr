@@ -3,9 +3,16 @@ import type { Locale, Messages } from "./i18n";
 import { LanguageSwitcher, pathForCity } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { ReloadButton } from "./ReloadButton";
+import { MapsSearchShortcuts } from "./MapsSearchShortcuts";
 import { useGrokTheme } from "./ui";
 import siteConfig from "./site-config.json";
 import buildMeta from "./build-meta.json";
+import {
+  CURRENT_BASE_STORAGE_KEY,
+  isKnownBaseSlug,
+  persistCurrentBase,
+  readCurrentBase,
+} from "./current-base";
 
 const COLLAPSE_KEY = "travel-top-nav-collapsed";
 
@@ -68,6 +75,59 @@ function CollapseButton({
   );
 }
 
+function CurrentBaseButton({ t }: { t: Messages }) {
+  const theme = useGrokTheme();
+  const cfg = siteConfig as {
+    defaultCity: string;
+    cities: { slug: string }[];
+  };
+  const meta = buildMeta as { currentSlug: string };
+  const known = cfg.cities.map((c) => c.slug);
+  const [baseSlug, setBaseSlug] = useState<string | null>(() => {
+    const saved = readCurrentBase();
+    return saved && isKnownBaseSlug(saved, known) ? saved : null;
+  });
+  const active = baseSlug === meta.currentSlug;
+
+  const onSetBase = () => {
+    persistCurrentBase(meta.currentSlug);
+    setBaseSlug(meta.currentSlug);
+  };
+
+  useEffect(() => {
+    const sync = () => {
+      const saved = readCurrentBase();
+      setBaseSlug(saved && isKnownBaseSlug(saved, known) ? saved : null);
+    };
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key === CURRENT_BASE_STORAGE_KEY) sync();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [known]);
+
+  if (known.length < 2) return null;
+
+  return (
+    <button
+      type="button"
+      className={active ? "current-base-btn current-base-btn--active" : "current-base-btn"}
+      data-testid="current-base-btn"
+      aria-pressed={active}
+      aria-label={active ? t.city.currentBaseActive : t.city.currentBaseMark}
+      title={active ? t.city.currentBaseActive : t.city.currentBaseMark}
+      onClick={onSetBase}
+      style={{
+        border: `1px solid ${active ? theme.border.strong : theme.border.default}`,
+        background: active ? theme.bg.subtle : theme.bg.elevated,
+        color: theme.text.primary,
+      }}
+    >
+      {t.city.currentBase}
+    </button>
+  );
+}
+
 function HeaderCitySwitcher({ t, locale }: { t: Messages; locale: Locale }) {
   const theme = useGrokTheme();
   const cfg = siteConfig as {
@@ -120,6 +180,7 @@ function HeaderCitySwitcher({ t, locale }: { t: Messages; locale: Locale }) {
             value={meta.currentSlug}
             onChange={(e) => onNavigate(e.target.value)}
             aria-label={t.city.switcher}
+            data-testid="top-nav-city-select"
           >
             {options.map((o) => (
               <option key={o.value} value={o.value}>
@@ -191,21 +252,25 @@ export function SiteHeader({ t, locale }: { t: Messages; locale: Locale }) {
           }}
         >
           <div className="top-nav-inner">
-            <HeaderCitySwitcher t={t} locale={locale} />
-            <div className="top-nav-controls">
-              <ReloadButton t={t} />
-              <ThemeSwitcher t={t} />
-              <div className="top-nav-lang">
-                <LanguageSwitcher t={t} />
+            <div className="top-nav-row-primary" data-testid="top-nav-row-primary">
+              <HeaderCitySwitcher t={t} locale={locale} />
+              <CurrentBaseButton t={t} />
+              <div className="top-nav-controls">
+                <ReloadButton t={t} />
+                <ThemeSwitcher t={t} />
+                <div className="top-nav-lang">
+                  <LanguageSwitcher t={t} />
+                </div>
+                <CollapseButton
+                  collapsed={false}
+                  t={t}
+                  onClick={onToggle}
+                  variant="bar"
+                  style={barControlStyle}
+                />
               </div>
-              <CollapseButton
-                collapsed={false}
-                t={t}
-                onClick={onToggle}
-                variant="bar"
-                style={barControlStyle}
-              />
             </div>
+            <MapsSearchShortcuts t={t} locale={locale} />
           </div>
         </header>
       ) : (

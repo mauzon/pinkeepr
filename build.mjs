@@ -16,6 +16,10 @@ import { copyCityJsonToDist, writeServiceWorker } from "./scripts/lib/generate-s
 const root = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(root, "dist");
 const config = JSON.parse(fs.readFileSync(path.join(root, "config.json"), "utf8"));
+const mapsShortcutsPath = path.join(root, "data/maps-search-shortcuts.json");
+const mapsSearchShortcuts = fs.existsSync(mapsShortcutsPath)
+  ? JSON.parse(fs.readFileSync(mapsShortcutsPath, "utf8"))
+  : { searchFilters: { data: "" }, shortcuts: [] };
 
 /** Set by `npm run build:travel-demo` only (official demo deploy). */
 function siteOrigin() {
@@ -100,6 +104,7 @@ async function buildCityHtml(slug, outRelDir, locale) {
   fs.writeFileSync(path.join(root, "src/city-data.json"), JSON.stringify(cityData));
   const siteConfig = {
     ...config,
+    mapsSearchShortcuts,
     storage: resolveStorageMode(config),
     cities: config.cities.map((c) => {
       const data = JSON.parse(fs.readFileSync(path.join(root, "data/cities", `${c.slug}.json`), "utf8"));

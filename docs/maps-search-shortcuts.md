@@ -7,11 +7,19 @@ The top navigation can open **Google Maps** with preset “near me” text searc
 On narrow screens the header is **two rows**, not three:
 
 1. **Row 1** — city switcher and **I'm here** (`I'm here` / `Я здесь` when you have more than one city in `config.json`), plus reload, theme, language, and collapse.
-2. **Row 2** — one **dropdown** listing all Maps shortcuts (not a row of separate buttons).
+2. **Row 2** — one **custom dropdown** (combo-styled button + menu) listing all Maps shortcuts (not a row of separate chip links).
 
 On desktop, row 1 holds city, I'm here, icon controls, and the shortcuts menu sits on the same bar with a fixed max width.
 
-Choosing a shortcut calls **`openExternalUrl`** (`src/open-external-url.ts`): try `window.open` in a new tab, and if the browser returns `null` (common on **iOS** when opening from a `<select>` `onChange`), fall back to **`window.location.assign`** in the same tab. The `<select>` resets synchronously with **`selectedIndex = 0`** plus React state so the placeholder shows again before the next pick.
+### Why links, not a native `<select>`
+
+Shortcuts use a **custom menu** whose items are real **`<a href="…" target="_blank" rel="noopener noreferrer">`** links, not `window.open` from `onChange`.
+
+- **iOS** often blocks programmatic opens from a `<select>` handler, so picks appeared to do nothing.
+- A **`location.assign` fallback** is worse in an **Add to Home Screen PWA**: the PWA navigates to Google Maps (feels like the app closes) before the Maps app opens.
+- A direct **tap on a link** keeps the user gesture, opens the universal link in a new browsing context, and **does not navigate the PWA** away from your trip list.
+
+The trigger is a **button** with **`aria-expanded`**; the list uses **`role="menu"`** and **`role="menuitem"`** on each link. The menu closes on pick, outside tap, or **Esc**.
 
 The bar height is measured automatically (`ResizeObserver`) so page content clears the fixed header.
 

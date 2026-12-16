@@ -10,7 +10,7 @@ All notable changes to the **pinkeepr** template are documented here.
 - **Top nav:** two-row phone layout — city + I'm here on row 1, shortcuts dropdown on row 2.
 - **Docs:** [docs/maps-search-shortcuts.md](docs/maps-search-shortcuts.md).
 - **Queries:** each shortcut query appends `open now top rated` (alongside the `data=` blob) so the iOS Maps app can enable filter chips from text; see doc section “Platform behavior”.
-- **iOS:** `openExternalUrl` falls back to same-tab navigation when `window.open` is blocked from the shortcuts `<select>`; sync `selectedIndex` reset.
+- **iOS / PWA:** custom combo-style shortcuts menu with real `<a target="_blank">` links instead of a native `<select>` (avoids blocked `window.open` and same-tab `location.assign` in home-screen PWAs).
 
 ### Optional Cloudflare D1 + API (opt-in)
 

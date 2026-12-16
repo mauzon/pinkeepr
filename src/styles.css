@@ -252,9 +252,63 @@ html[data-theme="dark"] .top-nav-bar {
   margin: 0;
   width: 100%;
 }
-.top-nav-maps-shortcuts .maps-shortcuts-select {
+.top-nav-maps-shortcuts .maps-shortcuts-trigger {
   width: 100%;
   font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  padding: 0 36px 0 12px;
+  min-height: var(--top-nav-control-h);
+  height: var(--top-nav-control-h);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23171717' stroke-width='1.6' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 12px 8px;
+  background-position: right 12px center;
+}
+html[data-theme="dark"] .top-nav-maps-shortcuts .maps-shortcuts-trigger {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23F4F4F0' stroke-width='1.6' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+}
+.maps-shortcuts-dropdown {
+  position: relative;
+}
+.maps-shortcuts-menu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  max-height: min(280px, 50vh);
+  overflow: auto;
+  box-sizing: border-box;
+}
+html[data-theme="dark"] .maps-shortcuts-menu {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.maps-shortcuts-menu-link {
+  display: block;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-decoration: none;
+  color: inherit;
+}
+.maps-shortcuts-menu-link:hover,
+.maps-shortcuts-menu-link:focus-visible {
+  background: rgba(0, 0, 0, 0.06);
+  outline: none;
+}
+html[data-theme="dark"] .maps-shortcuts-menu-link:hover,
+html[data-theme="dark"] .maps-shortcuts-menu-link:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+.maps-shortcuts-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .current-base-btn {
   flex: 0 0 auto;

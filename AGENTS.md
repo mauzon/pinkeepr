@@ -362,12 +362,35 @@ Hotel copy: `hotel.transit_description(_en)` — TfL mode also sets nearest stat
 ### 5d — Commit and deploy
 
 ```bash
-git add data/cities config.json .travel/instance.json
+git add data/cities config.json data/maps-search-shortcuts.json .travel/instance.json
 git commit -m "Load London demo pack and update instance state"
 git push origin main
 ```
 
 Git-linked hosts redeploy on push. CLI-only deploy: rerun host deploy command from Phase 2.
+
+### 5e — Header Maps search shortcuts
+
+The top navigation includes a **Google Maps** menu of preset **near me** text searches. Labels follow the site language (`label_en` / `label_ru`). Each item is a normal **link** (`target="_blank"`); on phones it opens the **Google Maps app** when installed.
+
+**Setup:** When generating a new site (demo pack or empty fork), ensure **`data/maps-search-shortcuts.json`** exists with sensible defaults—typically live music, craft beer, and coffee—and bilingual menu labels. Copy from the template repo or reuse the shipped defaults; run `npm run validate` before commit.
+
+**File shape:**
+
+| Field | Purpose |
+| --- | --- |
+| `searchFilters.data` | Shared Maps filter parameter for every shortcut (non-empty string starting with `!`). Template default encodes **Open now** and **4.5+**; change by copying `data=` from a Maps URL after setting filters in the browser. |
+| `shortcuts[].id` | Unique stable id. |
+| `shortcuts[].query` | Maps search text. |
+| `shortcuts[].label_en` / `label_ru` | Menu labels (English without Cyrillic). |
+
+**Query rule:** unambiguous **plural place type**, **`top rated` first**, **`open now`** after it, then **`near me`**. Example: `top rated coffee shops open now near me`.
+
+**Manage shortcuts:** Edit `shortcuts` in that JSON—add a row, change `query`/labels, or delete a row. `npm run validate` → `npm run build` → commit → push. **`build.mjs`** embeds the file in `site-config.json`. Details: **[docs/maps-search-shortcuts.md](docs/maps-search-shortcuts.md)**.
+
+**Disable:** Delete `data/maps-search-shortcuts.json` (or omit it from the deploy). The header menu is hidden when the file is missing or has no valid shortcuts.
+
+**Tell the human after deploy:** Shortcuts ship with the static site. After you push, the host **redeploys from git** (Git-connected **Cloudflare Workers Builds**, Vercel, Netlify, Railway, etc.—see Phase 2 and `.travel/instance.json` → `hosting`). They should use the header **Reload** control (or the PWA reload flow) once the deploy finishes so the browser picks up the new bundle and shortcut list.
 
 ---
 
@@ -407,6 +430,8 @@ After every data change: `npm run validate` → `npm run enrich-routes` (if orig
 | “Remove origin **concert-o2**” | `npm run remove-origin -- --city london --id concert-o2 --enrich` |
 | “Remove the whole city **lisbon**” | `npm run remove-city -- --slug lisbon --prune-cache`; fix `config.json` if script did not |
 | “Import my Maps list” | **ASK HUMAN** for URL; Phase 5b; set `googleList`; push (private repo) |
+| “Add a header Maps shortcut for **ramen**” / “Change the **Coffee** Maps search” | Edit `data/maps-search-shortcuts.json` (Phase 5e query rule); validate; build; push; remind human to Reload after deploy |
+| “Remove the Maps shortcuts menu” / “Turn off near-me searches in the header” | Delete `data/maps-search-shortcuts.json`; validate; build; push |
 | “Switch default city to …” | Edit `config.json` `defaultCity` + `cities[]`; instance `site.defaultCity`; build; push |
 | “Default language Russian/English” | `config.json` `defaultLang`; instance `site.defaultLang`; push |
 | “Add allowed email …” | Phase 4: Cloudflare Access / host protection; optional `accessControl.allowedEmails` in instance |
@@ -435,7 +460,8 @@ Always: read `.travel/instance.json` → perform steps → update `updatedAt` �
 |--------|------|
 | `npm run demo -- <id\|url>` | Load data pack |
 | `npm run demo -- remove <id>` / `clear` | Unload |
-| `npm run validate` | City + pack + instance schema; https URL checks |
+| `npm run validate` | City + pack + instance schema; https URL checks; `maps-search-shortcuts.json` when present |
+| `npm run test:maps-shortcuts` | Filtered Maps search URL builder + default shortcut queries |
 | `npm run build` | Static site to `dist/` (+ `dist/_headers`); respects `storage` in `config.json` |
 | `npm run build:d1` | Same with `storage: d1` embedded for Worker previews |
 | `npm run test:d1` | Local D1 seed, API auth, static-without-D1 checks |

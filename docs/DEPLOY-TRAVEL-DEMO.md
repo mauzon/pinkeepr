@@ -22,7 +22,7 @@ npx wrangler deploy -c wrangler.travel-demo.jsonc
 
 | Step | Command |
 |------|---------|
-| Build | `npm ci && npm run build:travel-demo` |
+| Build | `npm ci && npm run build:travel-demo` (forces `STORAGE=json` so CI preview branches do not embed D1) |
 | Deploy | `npx wrangler deploy -c wrangler.travel-demo.jsonc` |
 
 ## Domains and redirects

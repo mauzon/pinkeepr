@@ -49,6 +49,7 @@ function resolveStorageMode(cfg = config) {
   const branch = ciBranchName();
   const onCi = Boolean(process.env.WORKERS_CI || process.env.CI);
   const previewBranch = onCi && branch && branch !== "main";
+  if (process.env.STORAGE === "json" || process.env.DATA_SOURCE === "static") return "json";
   if (process.env.STORAGE === "d1" || process.env.DATA_SOURCE === "api") return "d1";
   if (previewBranch) return "d1";
   if (cfg.storage === "d1" || cfg.dataSource === "api") return "d1";
